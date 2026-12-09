@@ -36,7 +36,7 @@ const AboutPage = () => {
               A worldwide fusion of performance tech and aesthetic luxury.
             </p>
             <div className="btn-group">
-              <button className="cta-main" onClick={() => navigate('/home')}>
+              <button className="cta-main" onClick={() => navigate('/products')}>
                 Shop Collection <FaArrowRight />
               </button>
             </div>

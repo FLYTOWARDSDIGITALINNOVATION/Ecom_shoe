@@ -39,7 +39,7 @@
 
 /* Announcement Bar */
 .top-bar {
-  background: linear-gradient(90deg, #c2188b, #7c2d12);
+  background: #c2188b;
   color: #ffffff;
   text-align: center;
   padding: 9px 16px;

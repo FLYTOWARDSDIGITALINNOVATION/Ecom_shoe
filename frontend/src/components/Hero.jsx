@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "./Hero.css";
 
@@ -54,6 +55,7 @@ const slides = [
 
 const Hero = () => {
   const [index, setIndex] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -89,7 +91,7 @@ const Hero = () => {
                   <span className="hero-highlight">{s.highlight}</span>
                 </h1>
                 <p className="hero-desc">{s.desc}</p>
-                <button className="shop-btn" onClick={scrollToShop}>
+                <button className="shop-btn" onClick={() => navigate("/products")}>
                   SHOP COLLECTION
                 </button>
               </div>

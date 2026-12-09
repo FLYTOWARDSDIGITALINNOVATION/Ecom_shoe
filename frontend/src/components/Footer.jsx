@@ -11,13 +11,13 @@ import {
 import "./Footer.css";
 
 const productCategories = [
-  { label: "Yoga Socks", path: "/category/Yoga Socks" },
-  { label: "Compression Sleeves", path: "/category/Compression Sleeves" },
-  { label: "Thigh High Socks", path: "/category/Thigh High Socks" },
-  { label: "Medical Stockings", path: "/category/Medical Stockings" },
-  { label: "Trampoline Socks", path: "/category/Trampoline Socks" },
-  { label: "Ankle Grip Socks", path: "/category/Ankle Grip Socks" },
-  { label: "Crawling Knee Pads", path: "/category/Crawling Knee Pads" },
+  { label: "Ankle Socks", path: "/category/Ankle Socks" },
+  { label: "Full Length Socks", path: "/category/Full Length Socks" },
+  { label: "Knee Length Socks", path: "/category/Knee Length Socks" },
+  { label: "Medical Socks", path: "/category/Medical Socks" },
+  { label: "Printing Socks", path: "/category/Printing Socks" },
+  { label: "Footi Socks", path: "/category/Footi Socks" },
+  { label: "Compression & Cups", path: "/category/Compression & Cups" },
 ];
 
 const Footer = () => {
