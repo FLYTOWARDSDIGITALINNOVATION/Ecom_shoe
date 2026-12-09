@@ -8,6 +8,7 @@ const path = require("path");
 const fs = require("fs");
 const jwt = require("jsonwebtoken");
 require("dotenv").config();
+const connectDB = require("./db");
 
 const app = express();
 app.use(cors());
@@ -15,8 +16,7 @@ app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
 /* ================= MONGODB ================= */
-mongoose
-  .connect(process.env.MONGO_URI)
+connectDB()
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log(err));
 
@@ -83,6 +83,7 @@ const productSchema = new mongoose.Schema({
 
   averageRating: { type: Number, default: 0 },
   ratingCount: { type: Number, default: 0 },
+  isNewArrival: { type: Boolean, default: false },
 });
 
 // Add indexes for dashboard query performance
@@ -448,10 +449,30 @@ app.post("/admin/product", verifyAdmin, upload.fields([{ name: 'image', maxCount
 
   const product = await Product.create({
     ...req.body,
+    isNewArrival: req.body.isNewArrival === "true" || req.body.isNewArrival === true,
     image: mainImage,
     images: galleryImages
   });
   res.json(product);
+});
+
+app.patch("/admin/product/:id/new-arrival", verifyAdmin, async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) return res.status(404).json({ message: "Product not found" });
+
+    const nextValue =
+      typeof req.body?.isNewArrival === "boolean"
+        ? req.body.isNewArrival
+        : !product.isNewArrival;
+
+    product.isNewArrival = nextValue;
+    await product.save();
+    res.json({ product });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Failed to toggle New Arrival" });
+  }
 });
 
 app.delete("/admin/product/:id", verifyAdmin, async (req, res) => {
@@ -538,6 +559,10 @@ app.put(
       if (!product) return res.status(404).json({ message: "Product not found" });
 
       const updateData = { ...req.body };
+      if (req.body.isNewArrival !== undefined) {
+        updateData.isNewArrival =
+          req.body.isNewArrival === "true" || req.body.isNewArrival === true;
+      }
 
       // Handle main image update and deletion of old one
       if (req.files?.image) {
@@ -623,7 +648,7 @@ app.get("/orders/public/recent", async (req, res) => {
     const orders = await Order.find()
       .sort({ createdAt: -1 })
       .limit(6)
-      .select("productName userName createdAt totalAmount")
+      .select("productId productName userName createdAt totalAmount")
       .lean();
     res.json(orders);
   } catch (err) {

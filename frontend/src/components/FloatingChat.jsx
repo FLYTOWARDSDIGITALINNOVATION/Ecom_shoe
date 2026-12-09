@@ -14,7 +14,15 @@ const FloatingChat = () => {
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = (() => {
+    try {
+      const raw = localStorage.getItem("user");
+      if (!raw || raw === "undefined") return null;
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  })();
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {

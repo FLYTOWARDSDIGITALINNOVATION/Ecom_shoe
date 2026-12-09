@@ -1,5 +1,5 @@
 .collection-grid-section {
-    padding: 90px 20px;
+    padding: 56px 20px 72px;
     background-color: #ffffff;
 }
 
@@ -9,23 +9,23 @@
 }
 
 .collection-title {
-    font-family: 'Syncopate', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 700;
-    letter-spacing: 8px;
-    color: #121212;
-    margin-bottom: 15px;
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #111827;
+    margin-bottom: 12px;
     text-transform: uppercase;
 }
 
 .collection-subtitle {
-    font-family: 'General Sans', sans-serif;
-    font-size: 0.8rem;
-    color: #64748b;
-    letter-spacing: 2px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    color: #4b5563;
+    letter-spacing: 0;
     max-width: 600px;
-    margin: 0 auto;
-    margin-bottom: 20px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
 }
 
 .bento-grid {
@@ -61,35 +61,35 @@
 
 .bento-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    padding: 30px;
+    inset: 0;
+    padding: 26px;
     display: flex;
     align-items: flex-end;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.18) 55%, transparent 100%);
 }
 
 .bento-tag {
-    font-family: 'Syncopate', sans-serif;
-    color: white;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    background: rgba(194, 24, 139, 0.8);
-    padding: 6px 12px;
-    border-radius: 4px;
+    background: rgba(194, 24, 139, 0.92);
+    padding: 7px 14px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .bento-category {
-    font-family: 'Syncopate', sans-serif;
-    color: white;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 /* Specific Grid Placements */

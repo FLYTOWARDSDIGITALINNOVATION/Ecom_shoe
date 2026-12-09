@@ -29,18 +29,30 @@
   width: 80px;
 }
 
+.admin-sidebar.closed .sidebar-header {
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.admin-sidebar.closed .nav-item {
+  justify-content: center;
+  padding: 14px;
+}
+
 .sidebar-header {
-  padding: 30px 20px;
+  padding: 24px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  border-bottom: 3px solid #fff1f2;
+  border-bottom: 2px solid #fff1f2;
 }
 
 .sidebar-logo {
-  height: 40px;
+  height: 42px;
   width: auto;
+  object-fit: contain;
+  display: block;
   cursor: pointer;
 }
 
@@ -74,10 +86,10 @@
   gap: 8px;
 }
 
-.nav-item {
+.admin-sidebar .nav-item {
   background: none;
   border: none;
-  color: #64748b;
+  color: #475569;
   cursor: pointer;
   padding: 15px 20px;
   display: flex;
@@ -91,18 +103,18 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-.nav-item:hover {
+.admin-sidebar .nav-item:hover {
   background: #fff1f2;
   color: #c71585;
 }
 
-.nav-item.active {
+.admin-sidebar .nav-item.active {
   background: #c71585;
   color: white;
   box-shadow: 0 4px 15px rgba(199, 21, 133, 0.2);
 }
 
-.nav-item.active svg {
+.admin-sidebar .nav-item.active svg {
   color: white;
 }
 
@@ -189,4 +201,60 @@
 .admin-sidebar::-webkit-scrollbar-thumb {
   background: #fff1f2;
   border-radius: 10px;
+}
+
+.admin-mobile-topbar,
+.admin-mobile-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    width: 260px;
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar.closed {
+    width: 260px;
+    transform: translateX(-100%);
+  }
+
+  .admin-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 999;
+  }
+
+  .admin-main,
+  .admin-main.sidebar-open,
+  .admin-main.sidebar-closed {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-mobile-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #fce7f3;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+  }
+
+  .admin-mobile-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #c71585;
+  }
 }

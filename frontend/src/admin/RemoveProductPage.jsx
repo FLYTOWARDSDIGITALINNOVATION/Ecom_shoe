@@ -59,6 +59,31 @@ const RemoveProductPage = () => {
         }
     };
 
+    const toggleNewArrival = async (product) => {
+        const token = localStorage.getItem("token");
+        try {
+            const res = await fetch(`${API_BASE_URL}/admin/product/${product._id}/new-arrival`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ isNewArrival: !product.isNewArrival })
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                setProducts((prev) =>
+                    prev.map((p) => (p._id === product._id ? data.product : p))
+                );
+            } else {
+                alert("Failed to update New Arrival status");
+            }
+        } catch (err) {
+            console.error("Error toggling New Arrival:", err);
+        }
+    };
+
     const filteredProducts = products.filter((product) =>
         product.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
@@ -116,6 +141,13 @@ const RemoveProductPage = () => {
                                             onClick={() => navigate(`/admin/edit-product/${product._id}?tab=discount`)}
                                         >
                                             💸 Discount
+                                        </button>
+
+                                        <button
+                                            className={`btn-new-arrival ${product.isNewArrival ? "active" : ""}`}
+                                            onClick={() => toggleNewArrival(product)}
+                                        >
+                                            {product.isNewArrival ? "✨ In New Arrivals" : "+ New Arrival"}
                                         </button>
 
                                         <button

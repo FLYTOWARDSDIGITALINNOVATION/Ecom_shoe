@@ -49,7 +49,7 @@ const slides = [
     highlight: "With Confidence",
     desc: "Superior breathability and non-slip security for your longest runs and sessions.",
     img: trackRunning,
-  }
+  },
 ];
 
 const Hero = () => {
@@ -61,8 +61,6 @@ const Hero = () => {
     }, 8000);
     return () => clearInterval(timer);
   }, []);
-
-  const slide = slides[index];
 
   const handleNext = () => setIndex((prev) => (prev + 1) % slides.length);
   const handlePrev = () => setIndex((prev) => (prev - 1 + slides.length) % slides.length);
@@ -83,16 +81,18 @@ const Hero = () => {
           style={{ backgroundImage: `url(${s.img})` }}
         >
           <div className="hero-overlay">
-            <div className="hero-content container">
-              <span className="hero-badge">{s.tag}</span>
-              <h1 className="hero-title">
-                {s.title} <br />
-                <span className="hero-highlight">{s.highlight}</span>
-              </h1>
-              <p className="hero-desc">{s.desc}</p>
-              <button className="shop-btn" onClick={scrollToShop}>
-                SHOP COLLECTION
-              </button>
+            <div className="hero-inner">
+              <div className="hero-content">
+                <span className="hero-badge">{s.tag}</span>
+                <h1 className="hero-title">
+                  {s.title} <br />
+                  <span className="hero-highlight">{s.highlight}</span>
+                </h1>
+                <p className="hero-desc">{s.desc}</p>
+                <button className="shop-btn" onClick={scrollToShop}>
+                  SHOP COLLECTION
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -100,8 +100,12 @@ const Hero = () => {
 
       {/* Navigation Controls */}
       <div className="carousel-nav">
-        <button className="nav-arrow prev" onClick={handlePrev}><FaChevronLeft /></button>
-        <button className="nav-arrow next" onClick={handleNext}><FaChevronRight /></button>
+        <button type="button" className="nav-arrow prev" aria-label="Previous slide" onClick={handlePrev}>
+          <FaChevronLeft />
+        </button>
+        <button type="button" className="nav-arrow next" aria-label="Next slide" onClick={handleNext}>
+          <FaChevronRight />
+        </button>
       </div>
 
       <div className="carousel-dots">

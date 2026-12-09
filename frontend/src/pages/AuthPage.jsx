@@ -86,26 +86,35 @@ const AuthPage = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setError("");
+    setSuccess("");
 
-    const res = await fetch(`${API_BASE_URL}/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password })
-    });
+    try {
+      const res = await fetch(`${API_BASE_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    if (!res.ok) return alert(data.message);
+      if (!res.ok || !data?.user || !data?.token) {
+        setError(data?.message || "Invalid credentials");
+        return;
+      }
 
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
 
-    navigate(data.user.isAdmin ? "/admin" : "/home");
+      window.location.replace(data.user.isAdmin ? "/admin" : "/");
+    } catch {
+      setError("Server not reachable");
+    }
   };
 
   return (
     <div className="auth-container">
-      <button className="back-btn-auth" onClick={() => navigate("/home")}>
+      <button className="back-btn-auth" onClick={() => navigate("/")}>
         <FaArrowLeft /> Back to Store
       </button>
 
@@ -117,35 +126,40 @@ const AuthPage = () => {
           animate="visible"
           variants={brandingVariants}
         >
-          <motion.div variants={itemVariants} className="brand-logo-container">
-            <div className="brand-icon" style={{ background: "none", boxShadow: "none" }}>
-              <img src="/logoo.png" alt="HIGHGRIP Shoes" style={{ width: "100%", borderRadius: "14px" }} />
-            </div>
-          </motion.div>
-
           <motion.h2 variants={itemVariants} className="brand-headline">
-            Step Into <br />
-            <span className="highlight-text">Premium Footwear</span>
+            Elevate Your <br />
+            <span className="highlight-text">Grip &amp; Motion</span> <br />
+            <span className="highlight-text">Every Step</span>
           </motion.h2>
 
           <motion.p variants={itemVariants} className="brand-subtext">
-            Performance-driven shoes crafted for comfort, grip, and everyday confidence.
+            Performance-driven non-skid grip socks crafted for studio, sport, and everyday stability.
           </motion.p>
 
           <motion.div variants={itemVariants} className="brand-stats">
             <div className="stat-item">
-              <h3>500+</h3>
-              <p>Shoe Designs</p>
+              <h3>Quality</h3>
+              <p>Grip Socks</p>
             </div>
             <div className="stat-item">
-              <h3>100K+</h3>
-              <p>Happy Customers</p>
+              <h3>Secure</h3>
+              <p>Transactions</p>
             </div>
             <div className="stat-item">
-              <h3>50+</h3>
-              <p>Trusted Stores</p>
+              <h3>Fast</h3>
+              <p>Delivery</p>
             </div>
           </motion.div>
+        </motion.div>
+
+        {/* ================= CENTER LOGO ================= */}
+        <motion.div
+          className="auth-center-logo"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
+          <img src="/highgrip-header-logo.png" alt="HIGHGRIP" />
         </motion.div>
 
         {/* ================= RIGHT FORM ================= */}
@@ -176,8 +190,8 @@ const AuthPage = () => {
                 className="form-container"
               >
                 <motion.div variants={itemVariants}>
-                  <h2>Welcome Back 👟</h2>
-                  <p className="form-subtitle">Login to explore HIGHGRIP shoes</p>
+                  <h2>Welcome Back</h2>
+                  <p className="form-subtitle">Login to explore HIGHGRIP</p>
                 </motion.div>
 
                 <form onSubmit={handleLogin}>
@@ -212,6 +226,23 @@ const AuthPage = () => {
                         {showPassword ? <FaEyeSlash /> : <FaEye />}
                       </button>
                     </div>
+                  </motion.div>
+
+                  <motion.div variants={itemVariants} className="form-actions">
+                    <label className="remember-me">
+                      <input type="checkbox" />
+                      Remember me
+                    </label>
+                    <a
+                      href="#forgot"
+                      className="forgot-password"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate("/contact");
+                      }}
+                    >
+                      Forgot Password?
+                    </a>
                   </motion.div>
 
                   {error && <p className="error-text">{error}</p>}
@@ -300,6 +331,23 @@ const AuthPage = () => {
                       />
                       I agree to the HIGHGRIP Terms of Service and Privacy Policy
                     </label>
+                  </motion.div>
+
+                  <motion.div variants={itemVariants} className="form-actions">
+                    <label className="remember-me">
+                      <input type="checkbox" />
+                      Remember me
+                    </label>
+                    <a
+                      href="#forgot"
+                      className="forgot-password"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate("/contact");
+                      }}
+                    >
+                      Forgot Password?
+                    </a>
                   </motion.div>
 
                   {error && <p className="error-text">{error}</p>}

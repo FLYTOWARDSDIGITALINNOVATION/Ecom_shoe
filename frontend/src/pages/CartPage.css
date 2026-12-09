@@ -301,6 +301,14 @@
 
 /* Mobile Responsiveness */
 @media (max-width: 900px) {
+  .cart-page-wrapper {
+    padding-top: 90px;
+  }
+
+  .continue-link {
+    margin-top: 10px;
+  }
+
   .cart-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -355,6 +363,11 @@
 
   .qty-controls button {
     font-size: 16px;
+  }
+
+  .product-footer {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .summary-card {

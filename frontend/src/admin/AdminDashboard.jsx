@@ -35,7 +35,13 @@ const AdminDashboard = () => {
     if (authCheckDone.current) return;
     authCheckDone.current = true;
 
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+    let user = null;
+    try {
+      const raw = localStorage.getItem("user");
+      if (raw && raw !== "undefined") user = JSON.parse(raw);
+    } catch {
+      user = null;
+    }
     if (!token || !user || !user.isAdmin) {
       navigate("/login");
       return;
@@ -45,15 +51,20 @@ const AdminDashboard = () => {
   }, [navigate, token]);
 
   const getCachedStats = () => {
-    const cached = localStorage.getItem(CACHE_KEY);
-    if (!cached) return null;
-    
-    const { data, timestamp } = JSON.parse(cached);
-    if (Date.now() - timestamp > CACHE_DURATION) {
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (!cached || cached === "undefined") return null;
+
+      const parsed = JSON.parse(cached);
+      if (!parsed?.data?.stats || Date.now() - parsed.timestamp > CACHE_DURATION) {
+        localStorage.removeItem(CACHE_KEY);
+        return null;
+      }
+      return parsed.data;
+    } catch {
       localStorage.removeItem(CACHE_KEY);
       return null;
     }
-    return data;
   };
 
   const setCachedStats = (data) => {
@@ -85,9 +96,9 @@ const AdminDashboard = () => {
       });
       const data = await res.json();
 
-      if (res.ok) {
+      if (res.ok && data?.stats) {
         setStats(data.stats);
-        setRecentOrders(data.recentOrders);
+        setRecentOrders(Array.isArray(data.recentOrders) ? data.recentOrders : []);
         setCachedStats(data);
       }
     } catch (err) {

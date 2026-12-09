@@ -23,6 +23,7 @@ const EditProductPage = () => {
     discountStart: "",
     discountEnd: "",
     image: "",
+    isNewArrival: false,
   });
   const [imageFile, setImageFile] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -81,6 +82,7 @@ const EditProductPage = () => {
       formData.append("category", form.category);
       formData.append("price", form.price);
       formData.append("description", form.description);
+      formData.append("isNewArrival", String(Boolean(form.isNewArrival)));
       if (imageFile) {
         formData.append("image", imageFile);
       }
@@ -162,6 +164,16 @@ const EditProductPage = () => {
               onChange={handleChange}
               rows="5"
             />
+
+            <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginTop: "12px", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(form.isNewArrival)}
+                onChange={(e) => setForm({ ...form, isNewArrival: e.target.checked })}
+                style={{ width: "auto", margin: 0 }}
+              />
+              Show in New Arrivals (Home Page)
+            </label>
           </>
         )}
 

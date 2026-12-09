@@ -3,6 +3,8 @@ import React, { useState, useEffect } from "react";
 import { FaCloudUploadAlt, FaTimes, FaArrowLeft, FaPaperPlane, FaPlus, FaChevronDown, FaChevronUp, FaHeadset } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
+import faqs from "../data/faqs";
 import "./CustomerService.css";
 
 const CustomerService = () => {
@@ -19,16 +21,6 @@ const CustomerService = () => {
 
     const navigate = useNavigate();
     const user = JSON.parse(localStorage.getItem("user") || "{}");
-
-    const faqs = [
-        { q: "What makes Highgrip socks non-skid?", a: "Our socks feature specially designed rubber grips on the sole that provide excellent traction on smooth surfaces, helping prevent slips and falls." },
-        { q: "Who can wear Highgrip socks?", a: "Highgrip socks are designed for everyone! From toddlers taking their first steps to seniors looking for extra stability, our socks offer comfort and safety for all ages." },
-        { q: "Are Highgrip socks machine washable?", a: "Yes, they are! We recommend washing them in cold water on a gentle cycle and air drying to maintain the integrity of the rubber grips." },
-        { q: "Do you offer different sizes?", a: "Absolutely. We offer a wide range of sizes for babies, kids, and adults. Please check our size chart for the perfect fit." },
-        { q: "What are the rubber grips made of?", a: "The grips are made from high-quality, non-toxic silicone that is durable and provides long-lasting traction." },
-        { q: "Are your socks suitable for hospital or medical use?", a: "Yes, many customers use our socks in hospitals or for medical recovery because of their superior grip and comfort." },
-        { q: "Do you have socks for babies or toddlers?", a: "Yes, we have a specific collection for little ones with extra-soft fabric and full-sole grip for safety." }
-    ];
 
     useEffect(() => {
         if (user.email) fetchChats();
@@ -234,53 +226,7 @@ const CustomerService = () => {
                 )}
             </main>
 
-            {/* --- FOOTER --- */}
-            <footer className="footer-site">
-                <div className="footer-container">
-                    <div className="footer-column brand-col">
-                        <h4 className="footer-col-title">HIGHGRIP</h4>
-                        <p className="footer-address">
-                            Lakshmi Textile, Shed no 9,<br />
-                            SIDCO colony, Madurai main road,<br />
-                            Theni, Tamil Nadu, 625531
-                        </p>
-                    </div>
-
-                    <div className="footer-column">
-                        <h4 className="footer-col-title">QUICK LINKS</h4>
-            <ul className="footer-links">
-              <li><a href="/">Home</a></li>
-              <li><a href="/about">About Us</a></li>
-              <li><a href="/products">Our Products</a></li>
-              <li><a href="/customer-service">FAQ</a></li>
-              <li><a href="/contact">Contact Us</a></li></ul>
-                    </div>
-
-                    <div className="footer-column">
-                        <h4 className="footer-col-title">PRODUCTS</h4>
-                        <ul className="footer-links">
-                            <li><a href="/products/yoga">Yoga Socks</a></li>
-                            <li><a href="/products/compression">Compression Sleeves</a></li>
-                            <li><a href="/products/thigh-high">Thigh High Socks</a></li>
-                            <li><a href="/products/medical">Medical Stockings</a></li>
-                            <li><a href="/products/trampoline">Trampoline Socks</a></li>
-                            <li><a href="/products/ankle">Ankle Grip Socks</a></li>
-                            <li><a href="/products/knee-pads">Crawling Knee Pads</a></li>
-                        </ul>
-                    </div>
-
-                    <div className="footer-column">
-                        <h4 className="footer-col-title">GET IN TOUCH</h4>
-                        <p className="footer-contact-text">
-                            If you have any enquiries, please do not hesitate to contact us.
-                        </p>
-                    </div>
-                </div>
-
-                <div className="footer-bottom">
-                    <p>Copyright © 2026 by Highgripsox. All Rights Reserved.</p>
-                </div>
-            </footer>
+            <Footer />
         </div>
     );
 };

@@ -1,198 +1,285 @@
-import API_BASE_URL from '../apiConfig';
+import API_BASE_URL from "../apiConfig";
 import React, { useState } from "react";
 import {
   MapPin,
   Phone,
   Mail,
-  Facebook,
-  Instagram,
+  Globe,
+  Send,
 } from "lucide-react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaWhatsapp,
+} from "react-icons/fa";
 import "./Contact.css";
-import Header from '../components/Header';
-import { useNavigate } from "react-router-dom";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 const Contact = () => {
-  const navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("user") || "null");
+
+  const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
+  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const user = JSON.parse(localStorage.getItem("user"));
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState({ type: "", text: "" });
 
-  const handleSendMessage = async () => {
-    if (!user) {
-      setShowLoginModal(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus({ type: "", text: "" });
+
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setStatus({
+        type: "error",
+        text: "Please fill in your name, email, and message.",
+      });
       return;
     }
 
-    if (!message.trim()) {
-      alert("Please write a message");
-      return;
-    }
+    const formattedMessage = subject.trim()
+      ? `[${subject.trim()}] ${message.trim()}`
+      : message.trim();
 
+    setSubmitting(true);
     try {
       const res = await fetch(`${API_BASE_URL}/support`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userName: user.name,
-          userEmail: user.email,
-          message: message.trim(),
+          userName: name.trim(),
+          userEmail: email.trim(),
+          message: formattedMessage,
         }),
       });
 
       if (res.ok) {
-        alert("Message sent successfully!");
+        setStatus({
+          type: "success",
+          text: "Message sent successfully! Our team will get back to you shortly.",
+        });
+        setSubject("");
         setMessage("");
       } else {
-        alert("Failed to send message");
+        setStatus({
+          type: "error",
+          text: "Failed to send message. Please try again.",
+        });
       }
     } catch (err) {
       console.error("Error sending message:", err);
-      alert("Error sending message");
+      setStatus({
+        type: "error",
+        text: "Unable to reach the server right now. Please try again later.",
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
+
   return (
     <div className="contact-page">
       <Header />
 
-      {/* Pink Banner - Now Transparent/Animated Text */}
       <section className="contact-hero">
         <h1>Contact Us</h1>
         <p>
-          We're here to help you find your perfect fit. Reach out to us for any inquiries about our high-grip collection.
+          We&apos;re here to help you find your perfect fit. Reach out to us for
+          any inquiries about our high-grip collection.
         </p>
       </section>
 
-      {/* CONTACT INFO SECTION */}
       <div className="contact-container">
-
-        {/* LEFT GRID */}
-        <div className="contact-info">
-
-          <div className="info-card">
-            <div className="icon-wrapper">
-              <MapPin />
-            </div>
-            <div>
-              <h4>Address:</h4>
-              <p>
-                <strong>Highgrip</strong><br />
-                Lakshmi Textile, Shed no 9,<br />
-                SIDCO colony, Madurai main road,<br />
-                Theni, Tamil Nadu, 625531
-              </p>
-            </div>
+        {/* LEFT SIDE: GENERAL INFORMATION */}
+        <aside className="contact-info-panel">
+          <div className="info-panel-header">
+            <span className="panel-eyebrow">Get In Touch</span>
+            <h2>General Information</h2>
+            <p>
+              Got questions or need help choosing the right grip? Reach out
+              directly through any of the channels below.
+            </p>
           </div>
 
-          <a href="tel:+918606817667" className="info-card" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="icon-wrapper">
-              <Phone />
+          <div className="info-list">
+            <div className="info-row">
+              <div className="icon-wrapper">
+                <MapPin size={20} />
+              </div>
+              <div className="info-row-body">
+                <h4>Address</h4>
+                <p>
+                  <strong>Highgrip</strong>
+                  <br />
+                  Lakshmi Textile, Shed no 9,
+                  <br />
+                  SIDCO colony, Madurai main road,
+                  <br />
+                  Theni, Tamil Nadu, 625531
+                </p>
+              </div>
             </div>
-            <div>
-              <h4>Call Us:</h4>
-              <p>+91 86068 17667</p>
-            </div>
-          </a>
 
-          <a href="mailto:info@highgripsox.com" className="info-card" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="icon-wrapper">
-              <Mail />
-            </div>
-            <div>
-              <h4>Email:</h4>
-              <p>info@highgripsox.com</p>
-            </div>
-          </a>
+            <a href="tel:+918606817667" className="info-row info-row-link">
+              <div className="icon-wrapper">
+                <Phone size={20} />
+              </div>
+              <div className="info-row-body">
+                <h4>Call Us</h4>
+                <p>+91 86068 17667</p>
+              </div>
+            </a>
 
-          <div className="info-card">
-            <div className="icon-wrapper">
-              <span style={{ fontSize: '24px' }}>🌍</span>
-            </div>
-            <div>
-              <h4>Social:</h4>
-              <div className="social-icons">
-                <Facebook />
-                <Instagram />
+            <a
+              href="mailto:info@highgripsox.com"
+              className="info-row info-row-link"
+            >
+              <div className="icon-wrapper">
+                <Mail size={20} />
+              </div>
+              <div className="info-row-body">
+                <h4>Email</h4>
+                <p>info@highgripsox.com</p>
+              </div>
+            </a>
+
+            <div className="info-row">
+              <div className="icon-wrapper">
+                <Globe size={20} />
+              </div>
+              <div className="info-row-body">
+                <h4>Social</h4>
+                <div className="social-icons">
+                  <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="social-pill instagram"
+                    aria-label="Highgrip on Instagram"
+                    title="Instagram"
+                  >
+                    <FaInstagram size={18} />
+                  </a>
+                  <a
+                    href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="social-pill facebook"
+                    aria-label="Highgrip on Facebook"
+                    title="Facebook"
+                  >
+                    <FaFacebookF size={17} />
+                  </a>
+                  <a
+                    href="https://www.youtube.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="social-pill youtube"
+                    aria-label="Highgrip on YouTube"
+                    title="YouTube"
+                  >
+                    <FaYoutube size={18} />
+                  </a>
+                  <a
+                    href="https://wa.me/918606817667"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="social-pill whatsapp"
+                    aria-label="Chat with Highgrip on WhatsApp"
+                    title="WhatsApp"
+                  >
+                    <FaWhatsapp size={18} />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
+        </aside>
 
-        </div>
+        {/* RIGHT SIDE: CONTACT FORM */}
+        <section className="contact-form-card">
+          <div className="form-card-header">
+            <span className="panel-eyebrow">Send a Message</span>
+            <h2>We&apos;d Love to Hear From You</h2>
+            <p>
+              Fill out the form below and our team will respond as soon as
+              possible.
+            </p>
+          </div>
 
-        {/* RIGHT BLUE CARD */}
-        <div className="contact-cta">
-          <h2>Got questions or need help choosing the right grip?</h2>
-          <p>We’d love to hear from you! Our team is ready to assist you.</p>
-          <a href="tel:+918606817667" className="call-us-btn">Call Us</a>
-        </div>
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="contact-form-row">
+              <div className="contact-field">
+                <label htmlFor="contact-name">Full Name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  placeholder="Enter your name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
 
+              <div className="contact-field">
+                <label htmlFor="contact-email">Email Address</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-subject">Subject (Optional)</label>
+              <input
+                id="contact-subject"
+                type="text"
+                placeholder="Order inquiry, sizing help, bulk order..."
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                rows={5}
+                placeholder="Write your message here..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                required
+              />
+            </div>
+
+            {status.text && (
+              <div className={`contact-status ${status.type}`} role="alert">
+                {status.text}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="contact-submit-btn"
+              disabled={submitting}
+            >
+              <Send size={16} />
+              <span>{submitting ? "Sending..." : "Send Message"}</span>
+            </button>
+          </form>
+        </section>
       </div>
 
-      <footer className="footer-site">
-        <div className="footer-container">
-          <div className="footer-column brand-col">
-            <h4 className="footer-col-title">HIGHGRIP</h4>
-            <p className="footer-address">
-              Lakshmi Textile, Shed no 9,<br />
-              SIDCO colony, Madurai main road,<br />
-              Theni, Tamil Nadu, 625531
-            </p>
-          </div>
-
-          <div className="footer-column">
-            <h4 className="footer-col-title">QUICK LINKS</h4>
-            <ul className="footer-links">
-              <li><a href="/">Home</a></li>
-              <li><a href="/about">About Us</a></li>
-              <li><a href="/products">Our Products</a></li>
-              <li><a href="/customer-service">FAQ</a></li>
-              <li><a href="/contact">Contact Us</a></li>
-            </ul>
-          </div>
-
-          <div className="footer-column">
-            <h4 className="footer-col-title">PRODUCTS</h4>
-            <ul className="footer-links">
-              <li><a href="/products/yoga">Yoga Socks</a></li>
-              <li><a href="/products/compression">Compression Sleeves</a></li>
-              <li><a href="/products/thigh-high">Thigh High Socks</a></li>
-              <li><a href="/products/medical">Medical Stockings</a></li>
-              <li><a href="/products/trampoline">Trampoline Socks</a></li>
-              <li><a href="/products/ankle">Ankle Grip Socks</a></li>
-              <li><a href="/products/knee-pads">Crawling Knee Pads</a></li>
-            </ul>
-          </div>
-
-          <div className="footer-column">
-            <h4 className="footer-col-title">GET IN TOUCH</h4>
-            <p className="footer-contact-text">
-              If you have any enquiries, please do not hesitate to contact us.
-            </p>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <p>Copyright © 2026 by Highgripsox. All Rights Reserved.</p>
-        </div>
-      </footer>
-
-      {showLoginModal && (
-        <div className="login-modal-overlay" onClick={() => setShowLoginModal(false)}>
-          <div className="login-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 420, width: '90%', background: '#fff0f6', border: '2px solid #ff8fb1', borderRadius: 12, padding: 20, textAlign: 'center' }}>
-            <h3 style={{ marginTop: 0, color: '#d63384' }}>Please login to send a message</h3>
-            <p style={{ color: '#6b7280' }}>You need to be signed in to contact us.</p>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 16 }}>
-              <button onClick={() => { setShowLoginModal(false); navigate('/auth'); }} style={{ background: '#ff66a3', color: 'white', border: 'none', padding: '10px 14px', borderRadius: 8 }}>Login</button>
-              <button onClick={() => setShowLoginModal(false)} style={{ background: 'transparent', border: '1px solid #ff8fb1', color: '#d63384', padding: '10px 14px', borderRadius: 8 }}>Cancel</button>
-            </div>
-          </div>
-        </div>
-      )}
-
+      <Footer />
     </div>
   );
 };
 
 export default Contact;
-
-
-

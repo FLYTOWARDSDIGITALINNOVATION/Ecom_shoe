@@ -236,3 +236,30 @@
   /* Very light pink tint for background */
   min-height: 100vh;
 }
+
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 18px 14px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .recent-section {
+    padding: 20px 16px;
+    overflow-x: auto;
+  }
+
+  .data-table {
+    min-width: 560px;
+  }
+}

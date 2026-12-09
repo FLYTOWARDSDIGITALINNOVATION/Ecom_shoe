@@ -12,6 +12,7 @@ const AddProduct = () => {
     category: "",
     price: "",
     description: "",
+    isNewArrival: false,
   });
   const [image, setImage] = useState(null);
   const [galleryImages, setGalleryImages] = useState([]);
@@ -37,6 +38,7 @@ const AddProduct = () => {
     formData.append("category", form.category);
     formData.append("price", form.price);
     formData.append("description", form.description);
+    formData.append("isNewArrival", String(Boolean(form.isNewArrival)));
     formData.append("email", adminEmail);
     formData.append("image", image);
 
@@ -129,6 +131,20 @@ const AddProduct = () => {
                   setForm({ ...form, description: e.target.value })
                 }
               />
+            </div>
+
+            <div className="form-group">
+              <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(form.isNewArrival)}
+                  onChange={(e) =>
+                    setForm({ ...form, isNewArrival: e.target.checked })
+                  }
+                  style={{ width: "auto", margin: 0 }}
+                />
+                Show in New Arrivals (Home Page)
+              </label>
             </div>
           </div>
 

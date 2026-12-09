@@ -458,7 +458,7 @@
 
 @media (max-width: 480px) {
     .orders-container {
-        padding: 100px 15px 40px;
+        padding: 92px 12px 40px;
     }
 
     .orders-heading {
@@ -471,6 +471,15 @@
 
     .order-card {
         padding: 15px;
+    }
+
+    .order-stepper {
+        padding: 16px 0;
+    }
+
+    .step-label {
+        font-size: 0.65rem;
+        text-align: center;
     }
 }
 

@@ -1,35 +1,35 @@
 const mongoose = require("mongoose");
 require("dotenv").config();
+const connectDB = require("./db");
 
 const categorySchema = new mongoose.Schema({
-    name: { type: String, unique: true },
+  name: { type: String, unique: true },
 });
 const Category = mongoose.model("Category", categorySchema);
 
 const categories = [
-    { name: "Yoga Socks" },
-    { name: "Compression Sleeves" },
-    { name: "Thigh High Socks" },
-    { name: "Medical Stockings" },
-    { name: "Trampoline Socks" },
-    { name: "Ankle Grip Socks" },
-    { name: "Crawling Knee Pads" }
+  { name: "Ankle Socks" },
+  { name: "Full Length Socks" },
+  { name: "Knee Length Socks" },
+  { name: "Medical Socks" },
+  { name: "Printing Socks" },
+  { name: "Footi Socks" },
+  { name: "Compression & Cups" },
 ];
 
-mongoose
-    .connect(process.env.MONGO_URI)
-    .then(async () => {
-        console.log("MongoDB Connected");
-        try {
-            await Category.deleteMany({});
-            console.log("Cleared existing categories");
+connectDB()
+  .then(async () => {
+    console.log("MongoDB Connected");
+    try {
+      await Category.deleteMany({});
+      console.log("Cleared existing categories");
 
-            const created = await Category.insertMany(categories);
-            console.log(`Created ${created.length} categories`);
-        } catch (err) {
-            console.error(err);
-        } finally {
-            mongoose.disconnect();
-        }
-    })
-    .catch((err) => console.log(err));
+      const created = await Category.insertMany(categories);
+      console.log(`Created ${created.length} categories`);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      mongoose.disconnect();
+    }
+  })
+  .catch((err) => console.log(err));

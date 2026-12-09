@@ -30,7 +30,7 @@
   background: #ffffff;
   border: 1px solid #e2e8f0;
   padding: 12px 24px;
-  border-radius: 50x;
+  border-radius: 50px;
   font-weight: 600;
   letter-spacing: 0.3px;
   font-size: 0.9rem;
@@ -44,10 +44,10 @@
   width: fit-content;
   transition: transform 0.4s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-  -webkit-border-radius: 50x;
-  -moz-border-radius: 50x;
-  -ms-border-radius: 50x;
-  -o-border-radius: 50x;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
   -webkit-transition: transform 0.4s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   -moz-transition: transform 0.4s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   -ms-transition: transform 0.4s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
@@ -84,6 +84,12 @@
 }
 
 @media (max-width: 900px) {
+  .product-detail-page {
+    padding-top: 96px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
   .detail-grid {
     grid-template-columns: 1fr;
     padding: 20px;
@@ -92,8 +98,12 @@
   }
 
   .main-image-container {
-    height: 400px;
-    /* Reduced height for mobile */
+    height: clamp(250px, 65vw, 400px);
+  }
+
+  .review-section {
+    padding: 24px 18px;
+    margin-top: 28px;
   }
 
   .detail-title {
@@ -191,18 +201,18 @@
 }
 
 .detail-title {
-  font-family: 'Syncopate', sans-serif;
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: -1px;
-  color: #121212;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111827;
   margin-top: 5px;
   margin-bottom: 10px;
 }
 
 .detail-price .price {
-  font-size: 2.5rem;
-  font-weight: 600;
+  font-size: 2.35rem;
+  font-weight: 700;
   color: #c71585;
   /* Magenta/Purple from image */
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -210,9 +220,9 @@
 
 .detail-price .old-price {
   text-decoration: line-through;
-  color: #a4b0be;
+  color: #6b7280;
   margin-left: 15px;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
 }
 
 .admin-edit-small {

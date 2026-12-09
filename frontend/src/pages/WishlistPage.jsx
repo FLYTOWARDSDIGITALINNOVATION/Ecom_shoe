@@ -18,25 +18,24 @@ const WishlistPage = () => {
         
 
 <div className="back-btn-container reveal-fade">
-  <Link to="/home" className="classic-boutique-btn">
+  <Link to="/" className="classic-boutique-btn">
     <ChevronLeft size={14} strokeWidth={3} /> 
     <span>Back to Shop</span>
   </Link>
 </div>
         {wishlist.length === 0 ? (
-          <div className="empty-state-container reveal-up">
+          <div className="empty-state-container">
             <div className="icon-aesthetic-circle">
-               <Heart className="floating-heart-icon" size={40} />
+              <Heart className="floating-heart-icon" size={28} />
             </div>
-            
-            <h2 className="luxury-title">The Gallery of Love</h2>
+
+            <h2 className="luxury-title">Your Wishlist is Empty</h2>
             <p className="luxury-subtitle">
-              Your wishlist is currently a blank canvas. Start curating <br /> 
-              your favorite high-grip essentials for your collection.
+              Save your favorite HighGrip essentials here to revisit or add to your cart anytime.
             </p>
 
-            <Link to="/home" className="shop-collection-btn">
-               Explore Collection
+            <Link to="/products" className="shop-collection-btn">
+              Browse Products
             </Link>
           </div>
         ) : (
