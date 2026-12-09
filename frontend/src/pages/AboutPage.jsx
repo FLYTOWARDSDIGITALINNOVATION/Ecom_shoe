@@ -108,7 +108,7 @@ const AboutPage = () => {
         </div>
       </section>
 
-      <section className="mission-vision-section">
+      {/* <section className="mission-vision-section">
         <div className="section-heading-wrap">
           <span className="section-eyebrow">Purpose &amp; Direction</span>
           <h2 className="section-h2">Mission and Vision</h2>
@@ -141,7 +141,7 @@ const AboutPage = () => {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="closing-statement">
         <div className="statement-inner">
