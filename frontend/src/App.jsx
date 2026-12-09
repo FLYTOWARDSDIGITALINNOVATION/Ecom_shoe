@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { WishlistProvider } from "./context/WishlistContext";
 import { CartProvider } from "./context/CartContext";
 import FloatingChat from "./components/FloatingChat";
@@ -24,11 +25,20 @@ import OrdersPage from "./pages/OrdersPage"; // ✅ Import Orders Page
 import Profile from "./pages/Profile";
 import AboutPage from "./pages/AboutPage";
 import Contact from "./pages/Contact";
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <WishlistProvider>
       <CartProvider>
         <Router>
+          <ScrollToTop />
           <FloatingChat />
           <Routes>
             <Route path="/" element={<HomePage />} />
