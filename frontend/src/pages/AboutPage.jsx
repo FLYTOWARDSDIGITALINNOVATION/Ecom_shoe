@@ -37,7 +37,7 @@ const AboutPage = () => {
             </p>
             <div className="btn-group">
               <button className="cta-main" onClick={() => navigate('/products')}>
-                Shop Collection <FaArrowRight />
+                Get In Touch <FaArrowRight />
               </button>
             </div>
           </div>

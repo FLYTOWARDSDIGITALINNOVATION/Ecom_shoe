@@ -2,7 +2,6 @@
   background: radial-gradient(circle at center, #0a0e1a 0%, #03050a 100%);
   color: #ffffff;
   padding: 56px 6% 28px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   z-index: 2;
@@ -18,7 +17,6 @@
 
 .footer-col-title {
   color: #ffffff;
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   font-size: 0.96rem;
   font-weight: 800;
   letter-spacing: 2px;

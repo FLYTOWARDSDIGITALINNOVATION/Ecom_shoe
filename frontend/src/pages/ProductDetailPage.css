@@ -201,7 +201,6 @@
 }
 
 .detail-title {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.65rem, 2.8vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -215,7 +214,6 @@
   font-weight: 700;
   color: #c71585;
   /* Magenta/Purple from image */
-  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .detail-price .old-price {
@@ -242,7 +240,6 @@
   color: #1a1a1a;
   line-height: 1.6;
   margin-bottom: 30px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.1rem;
   font-weight: 400;
 }
@@ -275,7 +272,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.1rem;
 }
 
@@ -294,7 +290,6 @@
 
 .size-header h4 {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 1.1rem;
 }
@@ -321,7 +316,6 @@
 
 .accordion-header h4 {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
 }
@@ -334,7 +328,6 @@
 .features-list li {
   margin-bottom: 12px;
   color: #1a1a1a;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1rem;
   position: relative;
 }

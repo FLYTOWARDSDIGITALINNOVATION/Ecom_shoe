@@ -166,7 +166,7 @@ export default function Home() {
               className="better-fit-cta"
               onClick={() => navigate("/products")}
             >
-              <span>SHOP OUR COLLECTION</span>
+              <span>Choose Your Comfort</span>
               <FaArrowRight size={13} />
             </button>
           </div>

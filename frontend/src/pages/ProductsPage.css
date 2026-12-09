@@ -19,7 +19,6 @@
 
 .products-page-title {
   margin: 0;
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(2.1rem, 3.6vw, 2.9rem);
   font-weight: 800;
   color: #111827;

@@ -4,7 +4,6 @@
   min-height: 100vh;
   background: #fdf2f8;
   /* Very light pink tint */
-  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 /* Sidebar */
@@ -58,7 +57,6 @@
 
 .sidebar-header h3 {
   margin: 0;
-  font-family: 'Syncopate', sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: #c71585;
@@ -100,7 +98,6 @@
   font-weight: 600;
   border-radius: 12px;
   white-space: nowrap;
-  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .admin-sidebar .nav-item:hover {

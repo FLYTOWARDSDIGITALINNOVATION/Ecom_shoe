@@ -76,7 +76,6 @@
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 13px;
-  font-family: inherit;
   transition: all 0.3s ease;
 }
 
@@ -149,7 +148,6 @@
 }
 
 .order-id {
-  font-family: monospace;
   color: #64748b;
   font-weight: 600;
   font-size: 13px;
@@ -471,7 +469,6 @@
 
 /* ================= CELLS ================= */
 .order-id {
-  font-family: monospace;
   font-weight: 600;
   color: var(--primary-color);
 }

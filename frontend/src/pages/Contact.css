@@ -13,7 +13,6 @@
 }
 
 .contact-page {
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
   color: var(--text-main);
   padding-top: 120px;
   min-height: 100vh;
@@ -33,7 +32,6 @@
 }
 
 .contact-hero h1 {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(2.25rem, 4vw, 3.25rem);
   font-weight: 800;
   margin: 0 0 14px;
@@ -90,7 +88,6 @@
 
 .info-panel-header h2,
 .form-card-header h2 {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.5rem, 2.2vw, 1.85rem);
   font-weight: 700;
   color: var(--text-main);
@@ -242,7 +239,6 @@
   padding: 12px 14px;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-  font-family: inherit;
   font-size: 0.94rem;
   color: var(--text-main);
   background: #f9fafb;
@@ -288,7 +284,6 @@
   border: none;
   border-radius: 12px;
   padding: 14px 24px;
-  font-family: inherit;
   font-size: 0.96rem;
   font-weight: 600;
   display: inline-flex;

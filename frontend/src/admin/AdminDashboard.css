@@ -1,6 +1,5 @@
 /* Admin Dashboard Styling - White & Pink Theme */
 * {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
 .dashboard-header {
@@ -18,7 +17,6 @@
 .dashboard-header h1 {
   margin: 0 0 5px 0;
   color: #1a1a1a;
-  font-family: 'Plus Jakarta Sans', 'Syncopate', sans-serif;
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -125,7 +123,6 @@
 .quick-actions h2 {
   margin-bottom: 25px;
   color: #1a1a1a;
-  font-family: 'Syncopate', sans-serif;
   font-size: 20px;
   font-weight: 700;
 }
@@ -180,7 +177,6 @@
 .recent-section h2 {
   margin-bottom: 30px;
   color: #1a1a1a;
-  font-family: 'Syncopate', sans-serif;
   font-size: 20px;
 }
 

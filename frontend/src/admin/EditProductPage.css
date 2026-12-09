@@ -27,7 +27,6 @@
 
 .heading {
   text-align: center;
-  font-family: 'Syncopate', sans-serif;
   color: #c71585;
   margin-bottom: 30px;
   letter-spacing: 2px;
@@ -53,7 +52,6 @@
   padding: 12px 15px;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
-  font-family: inherit;
   font-size: 1rem;
   transition: 0.3s;
   background: #f8fafc;
